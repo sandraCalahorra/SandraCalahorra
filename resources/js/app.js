@@ -1,6 +1,6 @@
 import { createApp } from 'vue';
 import App from './App.vue';
-import '../css/app.css'; // tu CSS global
+import router from './rutas.js';
+import '../css/app.css';
 
-const app = createApp(App);
-app.mount('#app');
+createApp(App).use(router).mount('#app');
