@@ -1,5 +1,5 @@
 <template>
-  <div class="example">
+  <div class="rounded-md bg-[#f0f0f0] p-2.5">
     <p>Componente hijo funcionando correctamente.</p>
   </div>
 </template>
@@ -9,11 +9,3 @@ export default {
   name: 'ExampleComponent'
 };
 </script>
-
-<style>
-.example {
-  padding: 10px;
-  background-color: #f0f0f0;
-  border-radius: 6px;
-}
-</style>
