@@ -46,3 +46,7 @@ CONTACT_EMAIL=tu-cuenta@gmail.com
 ```
 
 Si el envío falla, el mensaje sigue guardado y el error queda en el log.
+
+## Publicación
+
+Los pasos para subir la web a un hosting están en [DESPLIEGUE.md](DESPLIEGUE.md).
