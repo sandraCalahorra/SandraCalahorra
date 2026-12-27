@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\ContactReceived;
 use App\Models\ContactMessage;
 use App\Models\Project;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
+use Throwable;
 
 class PortfolioController extends Controller
 {
@@ -27,12 +30,21 @@ class PortfolioController extends Controller
 
     public function contact(Request $request): JsonResponse
     {
-        ContactMessage::create($request->validate([
-            'name' => ['required', 'string', 'max:120'],
+        $contact = ContactMessage::create($request->validate([
+            'name' => ['required', 'string', 'max:120', 'not_regex:/[\r\n]/'],
             'email' => ['required', 'email', 'max:254'],
             'message' => ['required', 'string', 'max:5000'],
         ]));
 
-        return response()->json(['message' => 'Gracias por escribirme. Tu mensaje se ha guardado.'], 201);
+        // El mensaje ya está guardado: si falla el correo, se registra el error y no se pierde nada.
+        if ($recipient = config('mail.contact_to')) {
+            try {
+                Mail::to($recipient)->send(new ContactReceived($contact));
+            } catch (Throwable $exception) {
+                report($exception);
+            }
+        }
+
+        return response()->json(['message' => 'Gracias por escribirme. He recibido tu mensaje.'], 201);
     }
 }

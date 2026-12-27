@@ -26,6 +26,23 @@ Si ya tienes una base de datos configurada en `.env`, ejecuta `php artisan migra
 - `resources/js/rutas.js` define la portada y las páginas de caso de estudio.
 - `GET /api/projects` devuelve el listado ordenado de proyectos.
 - `GET /api/projects/{slug}` devuelve el caso y el siguiente proyecto.
-- `POST /api/contact` valida y guarda los mensajes en la tabla privada `contact_messages`.
+- `POST /api/contact` valida los mensajes, los guarda en la tabla privada `contact_messages` y envía un aviso por correo.
 
-Los datos iniciales están en `database/seeders/PortfolioSeeder.php`. Para publicar un cambio en los textos, edita ese archivo y ejecuta `php artisan migrate --seed`: el seeder crea los proyectos que falten, actualiza los existentes y borra los que ya no estén en el archivo. El formulario guarda los mensajes en la base de datos y no envía correo.
+Los datos iniciales están en `database/seeders/PortfolioSeeder.php`. Para publicar un cambio en los textos, edita ese archivo y ejecuta `php artisan migrate --seed`: el seeder crea los proyectos que falten, actualiza los existentes y borra los que ya no estén en el archivo. 
+## Avisos del formulario
+
+El formulario guarda cada mensaje en la base de datos y avisa por correo a `CONTACT_EMAIL`. Con `MAIL_MAILER=log` el correo solo se escribe en `storage/logs/laravel.log`. Para enviarlo con Gmail, crea una contraseña de aplicación en la cuenta de Google y rellena en `.env`:
+
+```dotenv
+MAIL_MAILER=smtp
+MAIL_SCHEME=smtps
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=465
+MAIL_USERNAME=tu-cuenta@gmail.com
+MAIL_PASSWORD="contraseña de aplicación"
+MAIL_FROM_ADDRESS=tu-cuenta@gmail.com
+MAIL_FROM_NAME="Portfolio"
+CONTACT_EMAIL=tu-cuenta@gmail.com
+```
+
+Si el envío falla, el mensaje sigue guardado y el error queda en el log.
