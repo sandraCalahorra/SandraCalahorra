@@ -149,7 +149,7 @@
                     [&_span]:rounded-[100px] [&_span]:[padding:3px_10px] [&_span]:text-[.76rem]"><span
                         v-for="item in ['Angular', 'Laravel 11', 'Tailwind CSS']" :key="item">{{ item }}</span></div>
             </div>
-            <p v-if="state === 'loading'" role="status">Cargando proyectos…</p>
+            <LoadingSpinner v-if="state === 'loading'">Cargando proyectos…</LoadingSpinner>
             <div v-else-if="state === 'error'" role="status">
                 <p>No se pudieron cargar los proyectos.</p><button class="button inline-flex items-center justify-center gap-2 border border-transparent rounded-full bg-ink
                 text-page text-[.84rem] font-semibold px-5 py-2.5 transition duration-200
@@ -220,13 +220,15 @@
 
 <script>
 import { request } from '../api.js';
+import { hideLoader } from '../loader.js';
 import ContactForm from '../components/ContactForm.vue';
+import LoadingSpinner from '../components/LoadingSpinner.vue';
 import DeviceIllustration from '../components/DeviceIllustration.vue';
 import ProjectCard from '../components/ProjectCard.vue';
 import SectionHeading from '../components/SectionHeading.vue';
 
 export default {
-    components: { ContactForm, DeviceIllustration, ProjectCard, SectionHeading },
+    components: { ContactForm, DeviceIllustration, LoadingSpinner, ProjectCard, SectionHeading },
 
     data() {
         return {
@@ -261,6 +263,7 @@ export default {
             } catch {
                 this.state = 'error';
             }
+            hideLoader();
         },
     },
 

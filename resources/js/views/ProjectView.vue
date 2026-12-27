@@ -49,7 +49,7 @@
                     hover:-translate-y-0.5" aria-hidden="true">→</span>
             </RouterLink>
         </template>
-        <p v-else-if="state === 'loading'" role="status">Cargando caso de estudio…</p>
+        <LoadingSpinner v-else-if="state === 'loading'">Cargando proyecto…</LoadingSpinner>
         <h1 v-else-if="state === 'missing'">Proyecto no encontrado</h1>
         <div v-else role="status"><p>No se pudo cargar el caso de estudio.</p><button class="button inline-flex items-center justify-center gap-2 border border-transparent rounded-full bg-ink
             text-page text-[.84rem] font-semibold px-5 py-2.5 transition duration-200
@@ -59,12 +59,14 @@
 
 <script>
 import { request } from '../api.js';
+import { hideLoader } from '../loader.js';
 import DeviceIllustration from '../components/DeviceIllustration.vue';
+import LoadingSpinner from '../components/LoadingSpinner.vue';
 import ProjectMeta from '../components/ProjectMeta.vue';
 import ScreenshotViewer from '../components/ScreenshotViewer.vue';
 
 export default {
-    components: { DeviceIllustration, ProjectMeta, ScreenshotViewer },
+    components: { DeviceIllustration, LoadingSpinner, ProjectMeta, ScreenshotViewer },
 
     props: {
         slug: { type: String, required: true },
@@ -122,6 +124,7 @@ export default {
             } catch (error) {
                 if (!controller.signal.aborted) this.state = error.status === 404 ? 'missing' : 'error';
             }
+            if (!controller.signal.aborted) hideLoader();
         },
     },
 
