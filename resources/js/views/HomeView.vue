@@ -39,45 +39,27 @@
             class="py-16 md:py-24 xl:py-32 w-[min(100%_-_48px,_1080px)] mx-auto max-[411px]:w-[calc(100%_-_30px)]">
             <SectionHeading label="01 — Sobre mí">Del boceto a la <em>lógica</em><br> que lo hace funcionar.
             </SectionHeading>
-            <div class="grid grid-cols-[5fr_7fr] gap-[14px] max-[781px]:grid-cols-1">
-                <div class="panel row-[span_2] min-h-[330px] relative grid place-items-center
-                    [background:linear-gradient(150deg,_var(--paper),_var(--panel))] p-[15px] [&_>_div]:absolute
-                    [&_>_div]:[inset:auto_15px_15px] [&_>_div]:rounded-[14px] [&_>_div]:[padding:12px_15px]
-                    [&_>_div]:[background:color-mix(in_srgb,_var(--paper)_85%,_transparent)] [&_h3]:text-[1.2rem] [&_p]:text-[.86rem]
-                    max-[781px]:row-[auto] max-[781px]:min-h-[240px] border border-line
-                    rounded-[22px] shadow-[var(--shadow)]">
-                    <span
-                        class="text-accent font-serif text-7xl leading-none italic lg:text-9xl opacity-40"
-                        aria-hidden="true">SC</span>
-                    <div>
-                        <h3>Sandra Calahorra</h3>
-                        <p>Web Developer & Designer · España</p>
-                    </div>
-                </div>
-                <div class="panel p-5 md:p-8 lg:p-9 [&_p_+_p]:mt-[14px] border border-line rounded-[22px]
-                    [background:linear-gradient(150deg,_var(--paper),_var(--panel))] shadow-[var(--shadow)]">
-                    <p
-                        class="font-serif leading-tight text-xl sm:text-2xl lg:text-3xl text-ink">
-                        Soy una desarrolladora web apasionada por transformar ideas en productos digitales reales. Me
-                        gusta participar en todo el proceso, desde pensar cómo debería funcionar una interfaz hasta
-                        desarrollar la lógica que hace posible su funcionamiento.</p>
+            <div class="grid grid-cols-[2fr_1fr] gap-x-[14px] gap-y-6 max-[781px]:grid-cols-1">
+                <p class="font-serif leading-tight text-xl sm:text-2xl lg:text-3xl text-ink md:pr-12">
+                    Soy una desarrolladora web apasionada por transformar ideas en productos digitales reales. Me
+                    gusta participar en todo el proceso, desde pensar cómo debería funcionar una interfaz hasta
+                    desarrollar la lógica que hace posible su funcionamiento.</p>
+                <div class="grid content-start gap-[14px] [&_p]:text-[.92rem]">
                     <p>Trabajo tanto en frontend como en backend, y disfruto especialmente creando interfaces limpias,
                         intuitivas y visualmente atractivas.</p>
                     <p>Mi experiencia incluye plataformas de gestión, aplicaciones web, páginas corporativas,
                         formularios complejos, paneles administrativos y funcionalidades personalizadas.</p>
                 </div>
-                <div class="[&_p]:text-[.86rem] grid grid-cols-3 gap-[14px] [&_>_div]:p-[14px]
-                    [&_strong]:[font:2.3rem/1_var(--serif)] [&_b]:block [&_b]:mt-[6px] [&_b]:text-[.88rem]
-                    max-[411px]:gap-[6px] max-[411px]:[&_>_div]:p-[9px]">
-                    <div v-for="[value, title, copy] in [['2', 'Disciplinas', 'Diseño y desarrollo, de principio a fin'], ['Full', 'Stack', 'Frontend con Vue 3 y backend con Laravel'], ['4', 'Fases de trabajo', 'Descubrir, diseñar, desarrollar y mejorar']]"
-                        :key="title" class="panel border border-line rounded-[22px]
-                        [background:linear-gradient(150deg,_var(--paper),_var(--panel))] shadow-[var(--shadow)]">
-                        <strong><em>{{ value }}</em></strong><b>{{ title }}</b>
-                        <p>{{ copy }}</p>
-                    </div>
+            </div>
+            <div class="grid grid-cols-3 gap-x-[14px] mt-10 mb-10 py-6 border-y border-line [&_p]:text-[.86rem]
+                max-[781px]:grid-cols-1 max-[781px]:gap-y-5">
+                <div v-for="[value, title, copy] in [['2', 'Disciplinas', 'Diseño y desarrollo, de principio a fin'], ['Full', 'Stack', 'Frontend con Vue 3 y backend con Laravel'], ['4', 'Fases de trabajo', 'Descubrir, diseñar, desarrollar y mejorar']]"
+                    :key="title">
+                    <p class="font-serif text-ink text-[1.35rem]! leading-tight mb-1"><em>{{ value }}</em> {{ title.toLowerCase() }}</p>
+                    <p>{{ copy }}</p>
                 </div>
             </div>
-            <div class="grid grid-cols-[2fr_1fr] gap-[14px] mt-[14px] max-[781px]:grid-cols-1">
+            <div class="grid grid-cols-[2fr_1fr] gap-[14px] max-[781px]:grid-cols-1">
                 <div class="[&_p]:text-[.86rem] rounded-[22px] p-5 md:p-8 bg-[#1c1824] text-[#f6f1ec] [&_p]:text-[#d1c8d8]
                     [&_>_div]:grid [&_>_div]:grid-cols-3 [&_>_div]:gap-4 [&_>_div]:mt-4 [&_span]:text-[#d6b9f2] [&_h3]:text-[1.15rem]
                     [&_h3]:[margin:5px_0_8px] max-[411px]:[&_>_div]:grid-cols-1">
