@@ -202,7 +202,7 @@
                         05 — Contacto</p>
                     <h2>¿Creamos<br> algo <em>increíble?</em></h2>
                     <p>¿Tienes una idea, un proyecto o simplemente quieres saludar? Me encantará escucharte.</p>
-                    <a class="email-link" href="mailto:hola@sandracalahorra.com">✉ hola@sandracalahorra.com ↗</a>
+                    <a class="email-link" href="mailto:sandracalahorra03@gmail.com">✉ sandracalahorra03@gmail.com ↗</a>
                     <div class="flex gap-[10px] items-center flex-wrap"><a
                             class="button inline-flex items-center justify-center gap-2 border border-transparent rounded-full
                         bg-transparent! text-[#f6f1ec]! text-[.84rem] font-semibold px-5 py-2.5
@@ -210,7 +210,7 @@
                             href="https://github.com/sandraCalahorra">GitHub ↗</a><a class="button inline-flex items-center justify-center gap-2 border border-transparent rounded-full bg-[#f6f1ec]!
                         text-[#1b1721]! text-[.84rem] font-semibold px-5 py-2.5 transition duration-200
                         hover:-translate-y-0.5"
-                            href="mailto:hola@sandracalahorra.com?subject=Solicitud%20de%20CV">Solicitar CV ↗</a></div>
+                            href="/cv-sandra-calahorra.pdf" download="CV Sandra Calahorra.pdf">Descargar CV ↓</a></div>
                 </div>
                 <ContactForm />
             </div>
