@@ -8,9 +8,12 @@
             [&.website]:bg-rose-tint [&_small]:absolute [&_small]:bottom-[12px] [&_small]:right-[14px]
             [&_small]:[font:.67rem_ui-monospace,_monospace] [&_small]:text-muted max-[781px]:min-h-0
             max-[781px]:p-[34px] max-[781px]:[&_.devices]:max-w-[480px]" :class="project.illustration">
-            <span class="absolute top-[8px] left-[19px] [font:5rem/1_var(--serif)] opacity-[.1]" aria-hidden="true">{{ projectNumber }}</span>
-            <DeviceIllustration :type="project.illustration" />
-            <small>Vista ilustrativa</small>
+            <span class="absolute top-[8px] left-[19px] [font:5rem/1_var(--serif)] opacity-[.1]" :class="{ 'max-[781px]:hidden': screenshot }" aria-hidden="true">{{ projectNumber }}</span>
+            <BrowserFrame v-if="screenshot" class="relative w-full">
+                <img class="block w-full [aspect-ratio:2.12] object-cover object-top" :src="screenshot.src" :alt="screenshot.alt" loading="lazy">
+            </BrowserFrame>
+            <DeviceIllustration v-else :type="project.illustration" />
+            <small v-if="!screenshot">Vista ilustrativa</small>
         </div>
         <div class="p-6 md:p-8 lg:p-11 [&_h3]:[margin:10px_0_14px] [&_h3]:text-2xl sm:[&_h3]:text-3xl lg:[&_h3]:text-4xl
             [&_>_p:not(.eyebrow)]:text-[.92rem] [&_.project-meta]:[margin:20px_0] [&_.project-meta]:pt-[17px]
@@ -27,11 +30,12 @@
 </template>
 
 <script>
+import BrowserFrame from './BrowserFrame.vue';
 import DeviceIllustration from './DeviceIllustration.vue';
 import ProjectMeta from './ProjectMeta.vue';
 
 export default {
-    components: { DeviceIllustration, ProjectMeta },
+    components: { BrowserFrame, DeviceIllustration, ProjectMeta },
 
     props: {
         project: { type: Object, required: true },
@@ -39,6 +43,9 @@ export default {
     },
 
     computed: {
+        screenshot() {
+            return this.project.screenshots?.[0];
+        },
         projectNumber() {
             return String(this.project.position).padStart(2, '0');
         },

@@ -138,6 +138,17 @@
                 <ProjectCard v-for="(project, index) in projects" :key="project.slug" :project="project"
                     :reversed="index % 2 === 1" />
             </div>
+            <div class="panel flex flex-wrap items-center justify-between gap-x-8 gap-y-4 mt-[22px] p-5 md:p-8 border border-line rounded-[22px]
+                [background:linear-gradient(150deg,_var(--paper),_var(--panel))] shadow-[var(--shadow)]">
+                <div>
+                    <p class="eyebrow flex items-center gap-2 [font:10px/1.6_ui-monospace,_monospace] tracking-[.15em] uppercase text-muted"><i
+                        class="w-2 h-2 rounded-full bg-[#42ad83]" aria-hidden="true"></i>Ahora mismo</p>
+                    <h3 class="mt-2">Desarrollando la intranet de mi empresa</h3>
+                </div>
+                <div class="tags flex flex-wrap gap-[6px] [&_span]:border [&_span]:border-line [&_span]:bg-paper
+                    [&_span]:rounded-[100px] [&_span]:[padding:3px_10px] [&_span]:text-[.76rem]"><span
+                        v-for="item in ['Angular', 'Laravel 11', 'Tailwind CSS']" :key="item">{{ item }}</span></div>
+            </div>
             <p v-if="state === 'loading'" role="status">Cargando proyectos…</p>
             <div v-else-if="state === 'error'" role="status">
                 <p>No se pudieron cargar los proyectos.</p><button class="button inline-flex items-center justify-center gap-2 border border-transparent rounded-full bg-ink

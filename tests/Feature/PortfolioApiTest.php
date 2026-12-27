@@ -18,11 +18,14 @@ class PortfolioApiTest extends TestCase
         $this->getJson('/api/projects')
             ->assertOk()
             ->assertJsonCount(3)
-            ->assertJsonPath('0.slug', 'residencia-educativa');
+            ->assertJsonPath('0.slug', 'residencia-educativa')
+            ->assertJsonPath('0.url', 'https://residencias.cpifpmontearagon.es/login')
+            ->assertJsonPath('1.url', 'https://sysecomputer.es/')
+            ->assertJsonPath('2.url', null);
 
-        $this->getJson('/api/projects/componentes-ui')
+        $this->getJson('/api/projects/plataforma-kit-digital')
             ->assertOk()
-            ->assertJsonPath('project.slug', 'componentes-ui')
+            ->assertJsonPath('project.slug', 'plataforma-kit-digital')
             ->assertJsonPath('next.slug', 'residencia-educativa');
 
         $this->getJson('/api/projects/no-existe')->assertNotFound();

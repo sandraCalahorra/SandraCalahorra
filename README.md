@@ -28,4 +28,4 @@ Si ya tienes una base de datos configurada en `.env`, ejecuta `php artisan migra
 - `GET /api/projects/{slug}` devuelve el caso y el siguiente proyecto.
 - `POST /api/contact` valida y guarda los mensajes en la tabla privada `contact_messages`.
 
-Los datos iniciales están en `database/seeders/PortfolioSeeder.php`. El seeder solo añade proyectos que todavía no existen. El formulario guarda los mensajes en la base de datos y no envía correo.
+Los datos iniciales están en `database/seeders/PortfolioSeeder.php`. Para publicar un cambio en los textos, edita ese archivo y ejecuta `php artisan migrate --seed`: el seeder crea los proyectos que falten, actualiza los existentes y borra los que ya no estén en el archivo. El formulario guarda los mensajes en la base de datos y no envía correo.

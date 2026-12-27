@@ -57,7 +57,7 @@
             absolute z-[1] right-[6%] bottom-[1%] w-[23%] h-[73%] border-4 border-ink
             rounded-lg md:rounded-2xl [padding:5%_2%_2%] bg-paper shadow-[0_12px_23px_#20132c30]
             before:[content:''] before:absolute before:top-[4%] before:left-[35%] before:w-[30%] before:h-[2%]
-            before:rounded-[9px] before:bg-line after:[content:''] after:absolute after:top-[4%] after:left-[35%]
+            before:rounded-[9px] before:bg-line after:[content:''] after:absolute
             after:w-[84%] after:h-[4%] after:rounded-[9px] after:bg-ink after:[inset:auto_8%_3%] [&_span]:block
             [&_span]:h-[12%] [&_span]:[background:linear-gradient(130deg,_var(--lavender),_var(--rose))]
             [&_span]:rounded-[5px] [&_span]:mb-[11%] [&_i]:w-[70%]"><span></span><i v-for="n in 4" :key="n"></i></div>
