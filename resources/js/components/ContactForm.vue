@@ -19,15 +19,18 @@
         <small v-if="errors.message">Escribe un mensaje de hasta 5000 caracteres.</small>
         <button class="button inline-flex items-center justify-center gap-2 border border-transparent rounded-full bg-ink
             text-page text-[.84rem] font-semibold px-5 py-2.5 transition duration-200
-            hover:-translate-y-0.5" type="submit" :disabled="sending">{{ sending ? 'Enviando…' : 'Enviar mensaje ↗' }}</button>
+            hover:-translate-y-0.5" type="submit" :disabled="sending">{{ sending ? 'Enviando…' : 'Enviar mensaje' }}<AppIcon v-if="!sending" name="send" /></button>
         <p v-if="status" role="status">{{ status }}</p>
     </form>
 </template>
 
 <script>
 import { request } from '../api.js';
+import AppIcon from './AppIcon.vue';
 
 export default {
+    components: { AppIcon },
+
     data() {
         return {
             form: { name: '', email: '', message: '' },

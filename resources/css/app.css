@@ -63,7 +63,8 @@
     h1, h2 { letter-spacing: -.055em; font-weight: 600; }
     h3 { font-size: 1.5rem; letter-spacing: -.035em; }
     p { color: var(--muted); }
-    em { font-style: italic; color: var(--accent); background: linear-gradient(135deg, var(--accent), var(--pink)); background-clip: text; -webkit-text-fill-color: transparent; }
+    /* El relleno evita que el degradado recorte el final de las letras en cursiva; `clone` lo aplica en cada línea. */
+    em { font-style: italic; color: var(--accent); background: linear-gradient(135deg, var(--accent), var(--pink)); background-clip: text; -webkit-text-fill-color: transparent; padding-right: .1em; margin-right: -.1em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
     @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -71,10 +72,42 @@
 }
 
 @layer components {
+    /* Tamaño por defecto de AppIcon: acompaña al texto. */
+    .icon { display: inline-block; flex-shrink: 0; width: 1.25em; height: 1.25em; vertical-align: -.25em; }
+
     /* Flechas de «Descubre» y «Volver arriba». */
     .arrow-down, .arrow-up { display: inline-block; animation: arrow-bob 1.8s ease-in-out infinite; }
     .arrow-down { --bob: 7px; }
     .arrow-up { --bob: -5px; }
+
+    /* Aparición al hacer scroll: reveal.js cambia data-reveal a «in». */
+    [data-reveal] { opacity: 0; }
+    [data-reveal="in"] { opacity: 1; animation: reveal-in .7s cubic-bezier(.2, .7, .2, 1) var(--reveal-delay, 0ms) backwards; }
+    @media print { [data-reveal] { opacity: 1; } }
+
+    /* Proceso: el icono crece y la línea se dibuja desde la fase anterior. */
+    .phases [data-reveal="in"] .phase-icon { animation: icon-pop .6s cubic-bezier(.3, 1.6, .5, 1) calc(var(--reveal-delay, 0ms) + 150ms) backwards; }
+    .phases [data-reveal="in"]::before { transform-origin: left; animation: line-draw .6s ease-out calc(var(--reveal-delay, 0ms) + 100ms) backwards; }
+
+    /* Puntos verdes de estado. */
+    .pulse-dot { animation: dot-pulse 2.4s ease-out infinite; }
+}
+
+@keyframes reveal-in {
+    from { opacity: 0; transform: translateY(26px); }
+}
+
+@keyframes icon-pop {
+    from { transform: scale(.4) rotate(-20deg); }
+}
+
+@keyframes line-draw {
+    from { transform: scaleX(0); }
+}
+
+@keyframes dot-pulse {
+    from { box-shadow: 0 0 0 0 #42ad8380; }
+    70%, to { box-shadow: 0 0 0 8px #42ad8300; }
 }
 
 @keyframes arrow-bob {

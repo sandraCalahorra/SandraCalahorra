@@ -17,14 +17,14 @@
             <div class="flex gap-[10px] items-center flex-wrap max-[411px]:[&_.button]:hidden">
                 <button type="button" class="inline-flex items-center justify-center gap-2 border border-transparent rounded-full bg-paper
                     text-ink text-[.84rem] font-semibold p-0 transition duration-200
-                    hover:-translate-y-0.5 border-line w-[38px] h-[38px]" :aria-label="themeLabel" @click="dark = !dark">{{ dark ? '☾' : '☼' }}</button>
+                    hover:-translate-y-0.5 border-line w-[38px] h-[38px]" :aria-label="themeLabel" @click="dark = !dark"><AppIcon :name="dark ? 'moon' : 'sun'" class="w-[18px] h-[18px]" /></button>
                 <RouterLink class="button inline-flex items-center justify-center gap-2 border border-transparent rounded-full bg-ink
                     text-page text-[.84rem] font-semibold px-5 py-2.5 transition duration-200
                     hover:-translate-y-0.5" :to="{ name: 'home', hash: '#contacto' }">Hablemos</RouterLink>
                 <button type="button" class="hidden items-center justify-center gap-2 border border-transparent rounded-full bg-paper
                     text-ink text-[.84rem] font-semibold p-0 transition duration-200
                     hover:-translate-y-0.5 border-line w-[38px] h-[38px]
-                    max-[781px]:inline-flex" aria-label="Menú" aria-controls="site-nav" :aria-expanded="menu" @click="menu = !menu">☰</button>
+                    max-[781px]:inline-flex" aria-label="Menú" aria-controls="site-nav" :aria-expanded="menu" @click="menu = !menu"><AppIcon :name="menu ? 'close' : 'menu'" class="w-[18px] h-[18px]" /></button>
             </div>
         </div>
     </header>
@@ -33,14 +33,17 @@
         gap-[14px] py-[52px_30px] text-muted text-[.78rem] [&_button]:whitespace-nowrap
         max-[411px]:flex-wrap">
         <span>© {{ new Date().getFullYear() }} Sandra Calahorra · Web Developer & Designer</span>
-        <button type="button" class="transition-colors duration-200 hover:text-accent" @click="toTop">Volver arriba <span class="arrow-up" aria-hidden="true">↑</span></button>
+        <button type="button" class="transition-colors duration-200 hover:text-accent" @click="toTop">Volver arriba <span class="arrow-up"><AppIcon name="arrow-up" /></span></button>
     </footer>
 </template>
 
 <script>
+import AppIcon from './components/AppIcon.vue';
 import { scrollMode } from './rutas';
 
 export default {
+    components: { AppIcon },
+
     data() {
         return {
             links: [
