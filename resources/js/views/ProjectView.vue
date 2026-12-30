@@ -1,6 +1,6 @@
 <template>
     <main class="w-[min(100%_-_48px,_1080px)] mx-auto max-[411px]:w-[calc(100%_-_30px)] min-h-[65vh] py-[55px_10px]">
-        <RouterLink class="hover:text-accent inline-block text-[.9rem] text-muted mb-6" :to="{ name: 'home', hash: '#proyectos' }">← Todos los proyectos</RouterLink>
+        <RouterLink class="hover:text-accent inline-block text-[.9rem] text-muted mb-6" :to="{ name: 'home', hash: '#proyectos' }"><AppIcon name="arrow-left" /> Todos los proyectos</RouterLink>
         <template v-if="result">
             <div class="grid grid-cols-[1.12fr_1fr] gap-8 items-end mb-[38px] max-[781px]:grid-cols-1
                 max-[781px]:gap-[18px]">
@@ -11,7 +11,7 @@
                     <div v-if="result.project.url || result.project.url_note" class="flex flex-wrap items-center gap-x-4 gap-y-2 mt-6">
                         <a v-if="result.project.url" class="button inline-flex items-center justify-center gap-2 border border-transparent rounded-full bg-ink
                             text-page text-[.84rem] font-semibold px-5 py-2.5 transition duration-200
-                            hover:-translate-y-0.5" :href="result.project.url" target="_blank" rel="noopener noreferrer">Visitar la web ↗<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+                            hover:-translate-y-0.5" :href="result.project.url" target="_blank" rel="noopener noreferrer">Visitar la web<AppIcon name="new-tab" /><span class="sr-only"> (se abre en una pestaña nueva)</span></a>
                         <small v-if="result.project.url_note" class="text-muted">{{ result.project.url_note }}</small>
                     </div>
                 </div>
@@ -46,7 +46,7 @@
                 items-center gap-[14px] p-5 md:p-8 [&_h2]:text-2xl sm:[&_h2]:text-3xl lg:[&_h2]:text-4xl [&_h2]:mt-[5px]" :to="{ name: 'project', params: { slug: result.next.slug } }">
                 <div><p class="eyebrow [font:10px/1.6_ui-monospace,_monospace] tracking-[.15em] uppercase text-muted">Siguiente proyecto</p><h2>{{ result.next.title }}</h2></div><span class="button inline-flex items-center justify-center gap-2 border border-transparent rounded-full bg-ink
                     text-page text-[.84rem] font-semibold px-5 py-2.5 transition duration-200
-                    hover:-translate-y-0.5" aria-hidden="true">→</span>
+                    hover:-translate-y-0.5" aria-hidden="true"><AppIcon name="arrow-right" /></span>
             </RouterLink>
         </template>
         <LoadingSpinner v-else-if="state === 'loading'">Cargando proyecto…</LoadingSpinner>
@@ -60,13 +60,14 @@
 <script>
 import { request } from '../api.js';
 import { hideLoader } from '../loader.js';
+import AppIcon from '../components/AppIcon.vue';
 import DeviceIllustration from '../components/DeviceIllustration.vue';
 import LoadingSpinner from '../components/LoadingSpinner.vue';
 import ProjectMeta from '../components/ProjectMeta.vue';
 import ScreenshotViewer from '../components/ScreenshotViewer.vue';
 
 export default {
-    components: { DeviceIllustration, LoadingSpinner, ProjectMeta, ScreenshotViewer },
+    components: { AppIcon, DeviceIllustration, LoadingSpinner, ProjectMeta, ScreenshotViewer },
 
     props: {
         slug: { type: String, required: true },
