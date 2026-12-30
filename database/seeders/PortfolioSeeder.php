@@ -21,14 +21,9 @@ class PortfolioSeeder extends Seeder
                 'role' => 'Diseño de la interfaz y desarrollo frontend y backend.',
                 'technologies' => ['Vue 3', 'Laravel', 'Tailwind CSS', 'Element Plus', 'MySQL'],
                 'url' => 'https://residencias.cpifpmontearagon.es/login',
-                'url_note' => 'Acceso restringido a usuarios del centro.',
+                'url_note' => 'Acceso restringido a usuarios del centro: solo se muestra la pantalla de acceso.',
                 'screenshots' => [
                     ['name' => 'Acceso', 'src' => '/images/residencia/acceso.webp', 'alt' => 'Pantalla de inicio de sesión de la plataforma'],
-                    ['name' => 'Alumnado', 'src' => '/images/residencia/alumnado.webp', 'alt' => 'Listado de alumnado con buscador, filtro de menores y paginación', 'note' => 'Datos personales ficticios'],
-                    ['name' => 'Expediente', 'src' => '/images/residencia/expediente.webp', 'alt' => 'Ficha de un estudiante con sus datos personales', 'note' => 'Datos personales ficticios'],
-                    ['name' => 'Habitaciones', 'src' => '/images/residencia/habitaciones.webp', 'alt' => 'Tablero de revisión semanal de habitaciones con indicadores de ocupación', 'note' => 'Datos personales ficticios'],
-                    ['name' => 'Comedor', 'src' => '/images/residencia/comedor.webp', 'alt' => 'Control de comedor con los totales de la semana y el tablero de registro por estudiante', 'note' => 'Datos personales ficticios'],
-                    ['name' => 'Permisos', 'src' => '/images/residencia/permisos.webp', 'alt' => 'Agenda semanal de permisos con salidas y pernoctas', 'note' => 'Datos personales ficticios'],
                 ],
                 'sections' => [
                     ['El reto', 'La información de la residencia estaba repartida entre documentos, anotaciones y comunicaciones sin estructura. La plataforma la reúne en un solo entorno y conserva un histórico de lo que se hace en cada módulo.'],
