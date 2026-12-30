@@ -10,6 +10,7 @@ export default createRouter({
     routes: [
         { path: '/', name: 'home', component: HomeView },
         { path: '/proyectos/:slug', name: 'project', component: ProjectView, props: true },
+        { path: '/admin', name: 'admin', component: () => import('./views/AdminView.vue'), meta: { admin: true } },
     ],
     scrollBehavior(to, from, savedPosition) {
         if (savedPosition) return savedPosition;

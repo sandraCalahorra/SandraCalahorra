@@ -14,13 +14,15 @@ class PortfolioController extends Controller
 {
     public function index(): JsonResponse
     {
-        return response()->json(Project::orderBy('position')->get());
+        return response()->json(Project::where('published', true)->orderBy('position')->get());
     }
 
     public function show(Project $project): JsonResponse
     {
-        $next = Project::where('position', '>', $project->position)->orderBy('position')->first()
-            ?? Project::orderBy('position')->first();
+        abort_unless($project->published, 404);
+
+        $published = Project::where('published', true)->orderBy('position');
+        $next = $published->clone()->where('position', '>', $project->position)->first() ?? $published->first();
 
         return response()->json([
             'project' => $project,

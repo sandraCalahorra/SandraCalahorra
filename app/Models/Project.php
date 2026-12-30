@@ -8,10 +8,10 @@ class Project extends Model
 {
     protected $fillable = [
         'slug', 'title', 'category', 'illustration', 'position', 'summary',
-        'problem', 'role', 'technologies', 'sections', 'url', 'url_note', 'screenshots',
+        'problem', 'role', 'technologies', 'sections', 'url', 'url_note', 'screenshots', 'published',
     ];
 
-    protected $casts = ['technologies' => 'array', 'sections' => 'array', 'screenshots' => 'array'];
+    protected $casts = ['technologies' => 'array', 'sections' => 'array', 'screenshots' => 'array', 'published' => 'boolean'];
 
-    protected $hidden = ['id', 'created_at', 'updated_at'];
+    protected $hidden = ['id', 'published', 'created_at', 'updated_at'];
 }

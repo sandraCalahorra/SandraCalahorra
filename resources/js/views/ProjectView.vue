@@ -7,7 +7,7 @@
                 <div>
                     <p class="eyebrow [font:10px/1.6_ui-monospace,_monospace] tracking-[.15em] uppercase text-muted">{{ result.project.category }}</p>
                     <h1 class="text-4xl sm:text-5xl lg:text-7xl xl:text-8xl [margin:12px_0_17px]">{{ result.project.title }}</h1>
-                    <p>{{ result.project.summary }}</p>
+                    <RichText :text="result.project.summary" />
                     <div v-if="result.project.url || result.project.url_note" class="flex flex-wrap items-center gap-x-4 gap-y-2 mt-6">
                         <a v-if="result.project.url" class="button inline-flex items-center justify-center gap-2 border border-transparent rounded-full bg-ink
                             text-page text-[.84rem] font-semibold px-5 py-2.5 transition duration-200
@@ -31,11 +31,11 @@
                     <section v-for="{ number, title, copy, items } in row" :key="title">
                         <span class="eyebrow [font:10px/1.6_ui-monospace,_monospace] tracking-[.15em] uppercase text-muted">{{ number }}</span>
                         <h2 class="text-[1.65rem] mt-2 mb-3">{{ title }}</h2>
-                        <p class="max-w-[38rem]">{{ copy }}</p>
+                        <RichText class="max-w-[38rem]" :text="copy" />
                         <dl v-if="items" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-7 mt-7">
                             <div v-for="[name, detail] in items" :key="name" class="border-t border-line pt-3">
                                 <dt class="font-semibold">{{ name }}</dt>
-                                <dd class="text-[.9rem] text-muted mt-1">{{ detail }}</dd>
+                                <dd class="text-[.9rem] mt-1"><RichText :text="detail" /></dd>
                             </div>
                         </dl>
                     </section>
@@ -64,10 +64,11 @@ import AppIcon from '../components/AppIcon.vue';
 import DeviceIllustration from '../components/DeviceIllustration.vue';
 import LoadingSpinner from '../components/LoadingSpinner.vue';
 import ProjectMeta from '../components/ProjectMeta.vue';
+import RichText from '../components/RichText.vue';
 import ScreenshotViewer from '../components/ScreenshotViewer.vue';
 
 export default {
-    components: { AppIcon, DeviceIllustration, LoadingSpinner, ProjectMeta, ScreenshotViewer },
+    components: { AppIcon, DeviceIllustration, LoadingSpinner, ProjectMeta, RichText, ScreenshotViewer },
 
     props: {
         slug: { type: String, required: true },

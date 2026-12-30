@@ -9,11 +9,10 @@
                 <div>
                     <p class="inline-flex items-center gap-[7px] [padding:5px_11px] border border-line rounded-[25px]
                         bg-paper text-[.72rem] [&_strong]:text-ink [&_i]:w-2 [&_i]:h-2 [&_i]:rounded-full
-                        [&_i]:bg-[#42ad83]"><i class="pulse-dot"></i><strong>Sandra Calahorra</strong> · Web Developer & Designer</p>
+                        [&_i]:bg-[#42ad83]"><i class="pulse-dot"></i><strong>Sandra Calahorra</strong> · {{ content.hero.role }}</p>
                     <h1 class="my-6 text-5xl leading-none sm:text-7xl min-[48.875rem]:text-[6.7vw] lg:text-[min(6rem,7.9vw)] lg:font-light">
-                        Diseño<br>experiencias.<br><em>Desarrollo<br>ideas.</em></h1>
-                    <p class="max-w-[36ch] mb-[25px] text-base lg:text-lg">Transformo ideas en
-                        experiencias digitales que combinan diseño, tecnología y funcionalidad.</p>
+                        <RichTitle :text="content.hero.title" /></h1>
+                    <RichText class="max-w-[36ch] mb-[25px] text-base lg:text-lg" :text="content.hero.intro" />
                     <div class="flex gap-[10px] items-center flex-wrap">
                         <RouterLink class="button inline-flex items-center justify-center gap-2 border border-transparent rounded-full bg-ink
                             text-page text-[.84rem] font-semibold px-5 py-2.5 transition duration-200
@@ -26,7 +25,7 @@
                             :to="{ hash: '#contacto' }">Hablemos<AppIcon name="arrow-right" /></RouterLink>
                     </div>
                     <p class="eyebrow [font:10px/1.6_ui-monospace,_monospace] tracking-[.15em] uppercase text-muted mt-[30px]
-                        [&_span]:[margin:0_8px]">Diseño UI/UX <span><AppIcon name="diamond" class="w-[.9em] h-[.9em] align-[-.1em]" /></span> Frontend <span><AppIcon name="diamond" class="w-[.9em] h-[.9em] align-[-.1em]" /></span> Backend</p>
+                        [&_span]:[margin:0_8px]"><template v-for="(area, i) in content.hero.areas" :key="area"><span v-if="i"><AppIcon name="diamond" class="w-[.9em] h-[.9em] align-[-.1em]" /></span>{{ ' ' + area + ' ' }}</template></p>
                 </div>
                 <DeviceIllustration hero />
             </div>
@@ -37,25 +36,15 @@
 
         <section id="sobre-mi"
             class="py-16 md:py-24 xl:py-32 w-[min(100%_-_48px,_1080px)] mx-auto max-[411px]:w-[calc(100%_-_30px)]">
-            <SectionHeading v-reveal label="01 — Sobre mí">Del boceto a la <em>lógica</em><br> que lo hace funcionar.
-            </SectionHeading>
+            <SectionHeading v-reveal label="01 — Sobre mí"><RichTitle :text="content.about.title" /></SectionHeading>
             <div class="grid grid-cols-[2fr_1fr] gap-x-[14px] gap-y-6 max-[781px]:grid-cols-1">
-                <p class="font-serif leading-tight text-xl sm:text-2xl lg:text-3xl text-ink md:pr-12">
-                    Soy una desarrolladora web apasionada por transformar ideas en productos digitales reales. Me
-                    gusta participar en todo el proceso, desde pensar cómo debería funcionar una interfaz hasta
-                    desarrollar la lógica que hace posible su funcionamiento.</p>
-                <div class="grid content-start gap-[14px] [&_p]:text-[.92rem]">
-                    <p>Trabajo tanto en frontend como en backend, y disfruto especialmente creando interfaces limpias,
-                        intuitivas y visualmente atractivas.</p>
-                    <p>Mi experiencia incluye plataformas de gestión, aplicaciones web, páginas corporativas,
-                        formularios complejos, paneles administrativos y funcionalidades personalizadas.</p>
-                </div>
+                <RichText class="font-serif leading-tight text-xl sm:text-2xl lg:text-3xl text-ink md:pr-12" :text="content.about.lead" />
+                <RichText class="text-[.92rem]" :text="content.about.text" />
             </div>
             <div class="grid grid-cols-3 gap-x-[14px] mt-10 mb-10 py-6 border-y border-line [&_p]:text-[.86rem]
                 max-[781px]:grid-cols-1 max-[781px]:gap-y-5">
-                <div v-for="([value, title, copy], i) in [['2', 'Disciplinas', 'Diseño y desarrollo, de principio a fin'], ['Full', 'Stack', 'Frontend con Vue 3 y backend con Laravel'], ['4', 'Fases de trabajo', 'Descubrir, diseñar, desarrollar y mejorar']]"
-                    :key="title" v-reveal="i * 90">
-                    <p class="font-serif text-ink text-[1.35rem]! leading-tight mb-1"><em>{{ value }}</em> {{ title.toLowerCase() }}</p>
+                <div v-for="({ value, title, copy }, i) in content.about.stats" :key="i" v-reveal="i * 90">
+                    <p class="font-serif text-ink text-[1.35rem]! leading-tight mb-1"><em>{{ value }}</em> {{ title }}</p>
                     <p>{{ copy }}</p>
                 </div>
             </div>
@@ -67,7 +56,7 @@
                         class="eyebrow [font:10px/1.6_ui-monospace,_monospace] tracking-[.15em] uppercase text-muted">
                         Filosofía de trabajo</p>
                     <div>
-                        <article v-for="([title, copy], i) in principles" :key="title">
+                        <article v-for="({ title, copy }, i) in content.about.principles" :key="i">
                             <span
                                 class="eyebrow [font:10px/1.6_ui-monospace,_monospace] tracking-[.15em] uppercase text-muted">0{{
                                 i + 1 }}</span>
@@ -83,7 +72,7 @@
                         He trabajado en</p>
                     <div class="tags flex flex-wrap gap-[6px] [&_span]:border [&_span]:border-line [&_span]:bg-paper
                         [&_span]:rounded-[100px] [&_span]:[padding:3px_10px] [&_span]:text-[.76rem]"><span
-                            v-for="item in ['Plataformas de gestión', 'Aplicaciones web', 'Webs corporativas', 'Formularios complejos', 'Paneles administrativos', 'Funcionalidades a medida']"
+                            v-for="item in content.about.experience"
                             :key="item">{{ item }}</span></div>
                 </div>
             </div>
@@ -92,10 +81,10 @@
         <section id="habilidades" class="py-16 md:py-24 xl:py-32 bg-band">
             <div class="w-[min(100%_-_48px,_1080px)] mx-auto max-[411px]:w-[calc(100%_-_30px)]">
                 <SectionHeading v-reveal label="02 — Tecnologías y habilidades"
-                    description="Separo el trabajo en tres frentes que se complementan: lo que se ve, lo que funciona por debajo y cómo se siente al usarlo.">
-                    Diseño y código, <em>en el mismo lenguaje.</em></SectionHeading>
+                    :description="content.skills.description">
+                    <RichTitle :text="content.skills.title" /></SectionHeading>
                 <div class="grid grid-cols-[1.4fr_1fr] gap-[15px] max-[781px]:grid-cols-1">
-                    <article v-for="([title, copy, icon, items], i) in skills" :key="title" v-reveal="(i % 2) * 90" class="group panel border border-line rounded-[22px]
+                    <article v-for="({ title, copy, icon, tags }, i) in content.skills.items" :key="i" v-reveal="(i % 2) * 90" class="group panel border border-line rounded-[22px]
                         [background:linear-gradient(150deg,_var(--paper),_var(--panel))] shadow-[var(--shadow)] [&_p]:text-[.86rem]
                         p-5 md:p-8 [&_p]:[margin:7px_0_19px]">
                         <span class="grid place-items-center rounded-full w-[34px] h-[34px]
@@ -105,7 +94,7 @@
                         <p>{{ copy }}</p>
                         <div class="tags flex flex-wrap gap-[6px] [&_span]:border [&_span]:border-line [&_span]:bg-paper
                             [&_span]:rounded-[100px] [&_span]:[padding:3px_10px] [&_span]:text-[.76rem]"><span
-                                v-for="item in items" :key="item">{{ item }}</span></div>
+                                v-for="item in tags" :key="item">{{ item }}</span></div>
                     </article>
                 </div>
             </div>
@@ -114,22 +103,22 @@
         <section id="proyectos"
             class="py-16 md:py-24 xl:py-32 w-[min(100%_-_48px,_1080px)] mx-auto max-[411px]:w-[calc(100%_-_30px)]">
             <SectionHeading v-reveal label="03 — Proyectos destacados"
-                description="Una selección de trabajos donde he participado tanto en el diseño como en el desarrollo.">
-                Producto real, <em>pensado de principio a fin.</em></SectionHeading>
+                :description="content.projects.description">
+                <RichTitle :text="content.projects.title" /></SectionHeading>
             <div class="grid gap-[22px]">
                 <ProjectCard v-for="(project, index) in projects" v-reveal :key="project.slug" :project="project"
                     :reversed="index % 2 === 1" />
             </div>
-            <div v-reveal class="panel flex flex-wrap items-center justify-between gap-x-8 gap-y-4 mt-[22px] p-5 md:p-8 border border-line rounded-[22px]
+            <div v-if="content.projects.now" v-reveal class="panel flex flex-wrap items-center justify-between gap-x-8 gap-y-4 mt-[22px] p-5 md:p-8 border border-line rounded-[22px]
                 [background:linear-gradient(150deg,_var(--paper),_var(--panel))] shadow-[var(--shadow)]">
                 <div>
                     <p class="eyebrow flex items-center gap-2 [font:10px/1.6_ui-monospace,_monospace] tracking-[.15em] uppercase text-muted"><i
                         class="pulse-dot w-2 h-2 rounded-full bg-[#42ad83]" aria-hidden="true"></i>Ahora mismo</p>
-                    <h3 class="mt-2">Desarrollando la intranet de mi empresa</h3>
+                    <h3 class="mt-2">{{ content.projects.now }}</h3>
                 </div>
                 <div class="tags flex flex-wrap gap-[6px] [&_span]:border [&_span]:border-line [&_span]:bg-paper
                     [&_span]:rounded-[100px] [&_span]:[padding:3px_10px] [&_span]:text-[.76rem]"><span
-                        v-for="item in ['Angular', 'Laravel 11', 'Tailwind CSS']" :key="item">{{ item }}</span></div>
+                        v-for="item in content.projects.now_tags" :key="item">{{ item }}</span></div>
             </div>
             <LoadingSpinner v-if="state === 'loading'">Cargando proyectos…</LoadingSpinner>
             <div v-else-if="state === 'error'" role="status">
@@ -143,8 +132,8 @@
         <section id="proceso" class="py-16 md:py-24 xl:py-32 bg-band">
             <div class="w-[min(100%_-_48px,_1080px)] mx-auto max-[411px]:w-[calc(100%_-_30px)]">
                 <SectionHeading v-reveal label="04 — Mi proceso creativo"
-                    description="Cada proyecto pasa por el mismo recorrido: escuchar, dar forma, construir y pulir.">
-                    Cuatro fases,<br><em>una sola visión.</em></SectionHeading>
+                    :description="content.process.description">
+                    <RichTitle :text="content.process.title" /></SectionHeading>
                 <ol
                     class="phases [&_p]:text-[.86rem] list-none p-0 grid grid-cols-4 gap-[14px] text-center [&_li]:relative
                     [&_li_+_li::before]:[content:''] [&_li_+_li::before]:absolute [&_li_+_li::before]:top-[21px]
@@ -152,9 +141,9 @@
                     [&_li_+_li::before]:border-t [&_li_+_li::before]:border-line [&_.panel]:[padding:19px_12px]
                     [&_.panel]:h-[calc(100%_-_56px)] [&_h3]:[margin:5px_0_8px] [&_h3]:text-[1.35rem]
                     max-[781px]:grid-cols-2 max-[781px]:[&_li:nth-child(3)::before]:hidden">
-                    <li v-for="([title, copy, icon], i) in phases" :key="title" v-reveal="i * 160">
+                    <li v-for="({ title, copy }, i) in content.process.phases" :key="i" v-reveal="i * 160">
                         <span class="phase-icon grid place-items-center rounded-[14px] w-[42px] h-[42px] bg-ink border border-line
-                            [margin:0_auto_14px] text-page" aria-hidden="true"><AppIcon :name="icon" class="w-5 h-5" /></span>
+                            [margin:0_auto_14px] text-page" aria-hidden="true"><AppIcon :name="phaseIcons[i]" class="w-5 h-5" /></span>
                         <div class="panel border border-line rounded-[22px]
                             [background:linear-gradient(150deg,_var(--paper),_var(--panel))] shadow-[var(--shadow)]">
                             <span
@@ -182,17 +171,17 @@
                     <p
                         class="eyebrow [font:10px/1.6_ui-monospace,_monospace] tracking-[.15em] uppercase text-muted">
                         05 — Contacto</p>
-                    <h2>¿Creamos<br> algo <em>increíble?</em></h2>
-                    <p>¿Tienes una idea, un proyecto o simplemente quieres saludar? Me encantará escucharte.</p>
-                    <a class="email-link" href="mailto:sandracalahorra03@gmail.com"><AppIcon name="mail" class="w-[.95em] h-[.95em]" />sandracalahorra03@gmail.com<AppIcon name="arrow-up-right" class="w-[.95em] h-[.95em]" /></a>
+                    <h2><RichTitle :text="content.contact.title" /></h2>
+                    <RichText :text="content.contact.text" />
+                    <a class="email-link" :href="'mailto:' + content.contact.email"><AppIcon name="mail" class="w-[.95em] h-[.95em]" />{{ content.contact.email }}<AppIcon name="arrow-up-right" class="w-[.95em] h-[.95em]" /></a>
                     <div class="flex gap-[10px] items-center flex-wrap"><a
                             class="button inline-flex items-center justify-center gap-2 border border-transparent rounded-full
                         bg-transparent! text-[#f6f1ec]! text-[.84rem] font-semibold px-5 py-2.5
                         transition duration-200 hover:-translate-y-0.5 [border-color:#ffffff40]!"
-                            href="https://github.com/sandraCalahorra">GitHub<AppIcon name="arrow-up-right" /></a><a class="button inline-flex items-center justify-center gap-2 border border-transparent rounded-full bg-[#f6f1ec]!
+                            :href="content.contact.github">GitHub<AppIcon name="arrow-up-right" /></a><a class="button inline-flex items-center justify-center gap-2 border border-transparent rounded-full bg-[#f6f1ec]!
                         text-[#1b1721]! text-[.84rem] font-semibold px-5 py-2.5 transition duration-200
                         hover:-translate-y-0.5"
-                            href="/cv-sandra-calahorra.pdf" download="CV Sandra Calahorra.pdf">Descargar CV<AppIcon name="download" /></a></div>
+                            :href="content.contact.cv" download="CV Sandra Calahorra.pdf">Descargar CV<AppIcon name="download" /></a></div>
                 </div>
                 <ContactForm v-reveal="120" />
             </div>
@@ -202,39 +191,30 @@
 
 <script>
 import { request } from '../api.js';
+import content from '../content.js';
 import { hideLoader } from '../loader.js';
 import AppIcon from '../components/AppIcon.vue';
 import ContactForm from '../components/ContactForm.vue';
 import LoadingSpinner from '../components/LoadingSpinner.vue';
 import DeviceIllustration from '../components/DeviceIllustration.vue';
 import ProjectCard from '../components/ProjectCard.vue';
+import RichText from '../components/RichText.vue';
+import RichTitle from '../components/RichTitle.vue';
 import SectionHeading from '../components/SectionHeading.vue';
 
 export default {
-    components: { AppIcon, ContactForm, DeviceIllustration, LoadingSpinner, ProjectCard, SectionHeading },
+    components: { AppIcon, ContactForm, DeviceIllustration, LoadingSpinner, ProjectCard, RichText, RichTitle, SectionHeading },
 
     data() {
         return {
             projects: [],
             state: 'loading',
-            skills: [
-                ['Frontend', 'Interfaces reactivas, rápidas y bien estructuradas.', 'window', ['Vue.js 3', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Element Plus', 'Vite']],
-                ['Backend', 'La lógica que hace que todo funcione.', 'server', ['PHP', 'Laravel', 'MySQL', 'APIs REST']],
-                ['Diseño', 'Pensar la experiencia antes de escribir código.', 'palette', ['Diseño UI', 'Diseño responsive', 'UX', 'Prototipado', 'Diseño de componentes', 'Arquitectura visual']],
-                ['Herramientas', 'Mi entorno de trabajo diario.', 'tools', ['Git', 'GitHub', 'Visual Studio Code']],
-            ],
-            principles: [
-                ['Claridad antes que adorno', 'Cada elemento de la interfaz tiene que ayudar a alguien a hacer algo.'],
-                ['Código que se pueda mantener', 'Componentes ordenados y reutilizables que crecen con el producto.'],
-                ['Detalle en lo pequeño', 'Las microinteracciones y los estados vacíos también cuentan.'],
-            ],
-            phases: [
-                ['Descubrir', 'Entender las necesidades y los objetivos.', 'search'],
-                ['Diseñar', 'Transformar ideas en interfaces claras y atractivas.', 'edit'],
-                ['Desarrollar', 'Convertir el diseño en una aplicación funcional.', 'code'],
-                ['Mejorar', 'Probar, optimizar y perfeccionar la experiencia.', 'sync'],
-            ],
+            phaseIcons: ['search', 'edit', 'code', 'sync'],
         };
+    },
+
+    created() {
+        this.content = content;
     },
 
     methods: {
@@ -251,7 +231,7 @@ export default {
     },
 
     mounted() {
-        document.title = 'Sandra Calahorra — Web Developer & Designer';
+        document.title = 'Sandra Calahorra — ' + content.hero.role;
         this.loadProjects();
     },
 };

@@ -1,5 +1,5 @@
 <template>
-    <header class="relative z-5">
+    <header v-if="!$route.meta.admin" class="relative z-5">
         <div class="w-[min(100%_-_48px,_1080px)] mx-auto max-[411px]:w-[calc(100%_-_30px)] min-h-[76px] flex
             items-center justify-between gap-[18px] max-[781px]:min-h-[64px]">
             <RouterLink class="inline-flex items-center gap-[9px] text-[.85rem] font-[650] whitespace-nowrap [&_b]:grid [&_b]:place-items-center
@@ -29,20 +29,27 @@
         </div>
     </header>
     <RouterView />
-    <footer class="w-[min(100%_-_48px,_1080px)] mx-auto max-[411px]:w-[calc(100%_-_30px)] flex justify-between
+    <footer v-if="!$route.meta.admin" class="w-[min(100%_-_48px,_1080px)] mx-auto max-[411px]:w-[calc(100%_-_30px)] flex justify-between
         gap-[14px] py-[52px_30px] text-muted text-[.78rem] [&_button]:whitespace-nowrap
         max-[411px]:flex-wrap">
-        <span>© {{ new Date().getFullYear() }} Sandra Calahorra · Web Developer & Designer</span>
+        <span>© {{ new Date().getFullYear() }} Sandra Calahorra · {{ role }}</span>
         <button type="button" class="transition-colors duration-200 hover:text-accent" @click="toTop">Volver arriba <span class="arrow-up"><AppIcon name="arrow-up" /></span></button>
     </footer>
 </template>
 
 <script>
+import { computed } from 'vue';
 import AppIcon from './components/AppIcon.vue';
+import content from './content.js';
 import { scrollMode } from './rutas';
 
 export default {
     components: { AppIcon },
+
+    // El panel tiene su propio botón de tema.
+    provide() {
+        return { dark: computed(() => this.dark), toggleTheme: () => { this.dark = !this.dark; } };
+    },
 
     data() {
         return {
@@ -52,6 +59,7 @@ export default {
             ],
             dark: (localStorage.getItem('portfolio-theme') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark',
             menu: false,
+            role: content.hero.role,
         };
     },
 

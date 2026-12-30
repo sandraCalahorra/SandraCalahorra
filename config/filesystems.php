@@ -38,6 +38,13 @@ return [
             'report' => false,
         ],
 
+        // Capturas subidas desde el panel. Van directas a public/ para no depender de storage:link.
+        'uploads' => [
+            'driver' => 'local',
+            'root' => public_path('uploads'),
+            'throw' => true,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),

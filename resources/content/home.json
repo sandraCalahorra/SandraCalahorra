@@ -1,0 +1,57 @@
+{
+    "hero": {
+        "role": "Web Developer & Designer",
+        "title": "Diseño\nexperiencias.\n*Desarrollo\nideas.*",
+        "intro": "Transformo ideas en experiencias digitales que combinan diseño, tecnología y funcionalidad.",
+        "areas": ["Diseño UI/UX", "Frontend", "Backend"]
+    },
+    "about": {
+        "title": "Del boceto a la *lógica*\nque lo hace funcionar.",
+        "lead": "Soy una desarrolladora web apasionada por transformar ideas en productos digitales reales. Me gusta participar en todo el proceso, desde pensar cómo debería funcionar una interfaz hasta desarrollar la lógica que hace posible su funcionamiento.",
+        "text": "Trabajo tanto en frontend como en backend, y disfruto especialmente creando interfaces limpias, intuitivas y visualmente atractivas.\n\nMi experiencia incluye plataformas de gestión, aplicaciones web, páginas corporativas, formularios complejos, paneles administrativos y funcionalidades personalizadas.",
+        "stats": [
+            { "value": "2", "title": "disciplinas", "copy": "Diseño y desarrollo, de principio a fin" },
+            { "value": "Full", "title": "stack", "copy": "Frontend con Vue 3 y backend con Laravel" },
+            { "value": "4", "title": "fases de trabajo", "copy": "Descubrir, diseñar, desarrollar y mejorar" }
+        ],
+        "principles": [
+            { "title": "Claridad antes que adorno", "copy": "Cada elemento de la interfaz tiene que ayudar a alguien a hacer algo." },
+            { "title": "Código que se pueda mantener", "copy": "Componentes ordenados y reutilizables que crecen con el producto." },
+            { "title": "Detalle en lo pequeño", "copy": "Las microinteracciones y los estados vacíos también cuentan." }
+        ],
+        "experience": ["Plataformas de gestión", "Aplicaciones web", "Webs corporativas", "Formularios complejos", "Paneles administrativos", "Funcionalidades a medida"]
+    },
+    "skills": {
+        "title": "Diseño y código, *en el mismo lenguaje.*",
+        "description": "Separo el trabajo en tres frentes que se complementan: lo que se ve, lo que funciona por debajo y cómo se siente al usarlo.",
+        "items": [
+            { "title": "Frontend", "copy": "Interfaces reactivas, rápidas y bien estructuradas.", "icon": "window", "tags": ["Vue.js 3", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "Element Plus", "Vite"] },
+            { "title": "Backend", "copy": "La lógica que hace que todo funcione.", "icon": "server", "tags": ["PHP", "Laravel", "MySQL", "APIs REST"] },
+            { "title": "Diseño", "copy": "Pensar la experiencia antes de escribir código.", "icon": "palette", "tags": ["Diseño UI", "Diseño responsive", "UX", "Prototipado", "Diseño de componentes", "Arquitectura visual"] },
+            { "title": "Herramientas", "copy": "Mi entorno de trabajo diario.", "icon": "tools", "tags": ["Git", "GitHub", "Visual Studio Code"] }
+        ]
+    },
+    "projects": {
+        "title": "Producto real, *pensado de principio a fin.*",
+        "description": "Una selección de trabajos donde he participado tanto en el diseño como en el desarrollo.",
+        "now": "Desarrollando la intranet de mi empresa",
+        "now_tags": ["Angular", "Laravel 11", "Tailwind CSS"]
+    },
+    "process": {
+        "title": "Cuatro fases,\n*una sola visión.*",
+        "description": "Cada proyecto pasa por el mismo recorrido: escuchar, dar forma, construir y pulir.",
+        "phases": [
+            { "title": "Descubrir", "copy": "Entender las necesidades y los objetivos." },
+            { "title": "Diseñar", "copy": "Transformar ideas en interfaces claras y atractivas." },
+            { "title": "Desarrollar", "copy": "Convertir el diseño en una aplicación funcional." },
+            { "title": "Mejorar", "copy": "Probar, optimizar y perfeccionar la experiencia." }
+        ]
+    },
+    "contact": {
+        "title": "¿Creamos\nalgo *increíble?*",
+        "text": "¿Tienes una idea, un proyecto o simplemente quieres saludar? Me encantará escucharte.",
+        "email": "hola@sandracalahorra.com",
+        "github": "https://github.com/sandraCalahorra",
+        "cv": "/cv-sandra-calahorra.pdf"
+    }
+}

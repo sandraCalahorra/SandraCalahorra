@@ -70,6 +70,12 @@ php artisan optimize
 
 Si cambias el `.env` más adelante, repite `php artisan optimize`.
 
+Para entrar en el panel (`/admin`), crea tu acceso. Pide la contraseña por pantalla:
+
+```bash
+php artisan admin:user tu-correo@ejemplo.com
+```
+
 ## 6. Comprobar
 
 - La portada carga con estilos y con los tres proyectos.
@@ -80,12 +86,12 @@ Si cambias el `.env` más adelante, repite `php artisan optimize`.
 
 ## Actualizar la web
 
-Haz una copia de `database/database.sqlite`, que guarda los mensajes recibidos. Después:
+Haz una copia de la base de datos y de `public/uploads`: guardan los proyectos, los textos, los mensajes y los archivos subidos desde el panel. Después:
 
 ```bash
 git pull
 composer install --no-dev --optimize-autoloader
-php artisan migrate --seed --force
+php artisan migrate --force
 php artisan optimize
 ```
 

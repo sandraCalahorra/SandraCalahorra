@@ -75,6 +75,16 @@
     /* Tamaño por defecto de AppIcon: acompaña al texto. */
     .icon { display: inline-block; flex-shrink: 0; width: 1.25em; height: 1.25em; vertical-align: -.25em; }
 
+    /* Texto con formato del panel (RichText.vue). */
+    .rich { color: var(--muted); }
+    .rich p { color: inherit; }
+    .rich > * + * { margin-top: .8em; }
+    .rich :is(ul, ol) { padding-left: 1.4em; }
+    .rich ul { list-style: disc; }
+    .rich ol { list-style: decimal; }
+    .rich a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .rich em { margin: 0; padding: 0; background: none; color: inherit; -webkit-text-fill-color: currentColor; }
+
     /* Flechas de «Descubre» y «Volver arriba». */
     .arrow-down, .arrow-up { display: inline-block; animation: arrow-bob 1.8s ease-in-out infinite; }
     .arrow-down { --bob: 7px; }

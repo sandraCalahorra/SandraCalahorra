@@ -7,8 +7,13 @@ use Illuminate\Database\Seeder;
 
 class PortfolioSeeder extends Seeder
 {
+    /** Carga inicial. Si ya hay proyectos no toca nada: a partir de ahí se gestionan desde /admin. */
     public function run(): void
     {
+        if (Project::exists()) {
+            return;
+        }
+
         $projects = [
             [
                 'slug' => 'residencia-educativa',
@@ -103,10 +108,8 @@ class PortfolioSeeder extends Seeder
             ],
         ];
 
-        Project::whereNotIn('slug', array_column($projects, 'slug'))->delete();
-
         foreach ($projects as $project) {
-            Project::updateOrCreate(['slug' => $project['slug']], $project);
+            Project::create($project);
         }
     }
 }

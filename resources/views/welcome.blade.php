@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Portfolio de Sandra Calahorra. Diseño UI/UX, frontend y backend.">
-    <title>Sandra Calahorra — Web Developer & Designer</title>
+    <title>Sandra Calahorra — {{ $home['hero']['role'] }}</title>
     <link rel="icon" href="{{ asset('favicon.ico') }}?v=2" sizes="32x32">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2">
     <script>
@@ -31,5 +31,6 @@
 <body>
     <div id="loader" role="status" aria-label="Cargando la página"><div><img src="{{ asset('favicon.svg') }}?v=2" alt=""></div></div>
     <div id="app"></div>
+    <script type="application/json" id="home-content">{!! json_encode($home, JSON_HEX_TAG | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR) !!}</script>
 </body>
 </html>

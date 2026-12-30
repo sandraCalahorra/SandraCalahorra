@@ -28,7 +28,20 @@ Si ya tienes una base de datos configurada en `.env`, ejecuta `php artisan migra
 - `GET /api/projects/{slug}` devuelve el caso y el siguiente proyecto.
 - `POST /api/contact` valida los mensajes, los guarda en la tabla privada `contact_messages` y envía un aviso por correo.
 
-Los datos iniciales están en `database/seeders/PortfolioSeeder.php`. Para publicar un cambio en los textos, edita ese archivo y ejecuta `php artisan migrate --seed`: el seeder crea los proyectos que falten, actualiza los existentes y borra los que ya no estén en el archivo. 
+Los datos iniciales están en `database/seeders/PortfolioSeeder.php`. El seeder solo los carga si no hay ningún proyecto; después se gestionan desde el panel.
+
+## Panel de administración
+
+En `/admin` se crean, editan, ordenan, ocultan y borran proyectos, se cambian los textos de la portada y el CV, y se leen los mensajes del formulario. No está enlazado desde la web. Para crear el acceso o cambiar la contraseña:
+
+```powershell
+php artisan admin:user tu-correo@ejemplo.com
+```
+
+Los textos originales de la portada están en `resources/content/home.json`; lo que se guarda desde el panel tiene prioridad.
+
+Las capturas y el CV subidos se guardan en `public/uploads`, que no está en Git. Los cambios del panel solo afectan a la base de datos donde se hacen: lo que edites en local no aparece en la web publicada.
+
 ## Avisos del formulario
 
 El formulario guarda cada mensaje en la base de datos y avisa por correo a `CONTACT_EMAIL`. Con `MAIL_MAILER=log` el correo solo se escribe en `storage/logs/laravel.log`. Para enviarlo con Gmail, crea una contraseña de aplicación en la cuenta de Google y rellena en `.env`:

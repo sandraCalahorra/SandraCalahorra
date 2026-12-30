@@ -17,6 +17,12 @@
         "vite": "^7.0.4"
     },
     "dependencies": {
+        "@headlessui/vue": "^1.7.23",
+        "@tiptap/extension-document": "^3.35.3",
+        "@tiptap/extension-hard-break": "^3.35.3",
+        "@tiptap/pm": "^3.35.3",
+        "@tiptap/starter-kit": "^3.35.3",
+        "@tiptap/vue-3": "^3.35.3",
         "vue": "^3.5.46",
         "vue-router": "^4.6.5"
     }
